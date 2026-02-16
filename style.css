@@ -1,0 +1,120 @@
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+#bear {
+  width: 150px;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ZARF SABİT MERKEZ */
+#envelope {
+  width: 260px;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  display: none;
+  transition: transform 0.4s ease;
+  z-index: 10;
+}
+
+#envelope.open {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+
+
+/* YAZI ZARFTAN BAĞIMSIZ */
+#letterText {
+  position: absolute;
+  top: calc(50% + 170px);  /* zarfın ALTINDA */
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffb6c1;
+  font-size: 20px;
+  font-weight: bold;
+  opacity: 0;
+  white-space: nowrap;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  background: black;
+}
+#envelope {
+  transition: transform 0.3s ease;
+}
+
+#envelope.open {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+#bear {
+  transition: top 0.4s ease, left 0.4s ease;
+}
+#bear {
+  transition: 
+    transform 0.25s ease,
+    left 0.35s ease,
+    top 0.35s ease;
+  will-change: transform, left, top;
+}
+#dust {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: url("images/toz.png") center/contain no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: 
+    opacity 0.25s ease-out,
+    transform 0.25s ease-out;
+  z-index: 4;
+}
+
+/* --- TOZ GÖRÜNÜRLÜK DÜZELTME --- */
+#dust {
+  z-index: 6; /* ayının hemen üstü */
+  filter: blur(2px);
+}
+/* --- KAÇIŞTA HİS ARTTIRMA (opsiyonel ama önerilir) --- */
+#bear {
+  transition:
+    transform 0.25s ease,
+    left 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    top 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#bear {
+  z-index: 5;
+}
+
+#dust {
+  z-index: 4;
+}
+ .special-bear {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 350px;
+  max-width: 85vw;
+
+  transform: translate(-145%, -50%) translateX(-600px);
+  opacity: 0;
+
+  transition: transform 1.2s ease, opacity 1.2s ease;
+
+  z-index: 999;
+  pointer-events: none;
+}
+
+
